@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { validNickname, validProfileId, type Card, type SeatView } from "@capsa/shared";
 import { Lobby } from "./lobby";
+import { healthUrl, leaderboardUrl, socketUrl } from "./origin";
 import { Table } from "./table";
 import type { BoardRow, HelloProfile } from "./types";
 
@@ -57,8 +58,15 @@ export function App() {
     let retry = 0;
     const connect = () => {
       if (stopped) return;
-      const protocol = location.protocol === "https:" ? "wss:" : "ws:";
-      socket = new WebSocket(`${protocol}//${location.host}/ws`);
+      let url: string;
+      try {
+        url = socketUrl();
+      } catch (err) {
+        setConnected(false);
+        setError(err instanceof Error ? err.message : "Server address is invalid");
+        return;
+      }
+      socket = new WebSocket(url);
       socketRef.current = socket;
       socket.onopen = () => {
         if (socketRef.current !== socket) return;
@@ -130,10 +138,19 @@ export function App() {
   }, [view?.phase]);
 
   useEffect(() => {
-    fetch("/leaderboard")
+    let boardUrl: string;
+    let statusUrl: string;
+    try {
+      boardUrl = leaderboardUrl();
+      statusUrl = healthUrl();
+    } catch {
+      return;
+    }
+    fetch(boardUrl)
       .then((response) => response.json())
       .then((rows: BoardRow[]) => setBoard(rows))
       .catch(() => undefined);
+    fetch(statusUrl).catch(() => undefined);
   }, [view?.phase]);
 
   function remember(name: string) {

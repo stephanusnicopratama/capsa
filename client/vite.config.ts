@@ -4,7 +4,8 @@ import react from "@vitejs/plugin-react";
 const exposed = process.env.HOST === "0.0.0.0";
 const polling = process.env.CHOKIDAR_USEPOLLING === "true";
 
-export default defineConfig({
+export default defineConfig(({ command, isPreview }) => ({
+  base: command === "serve" && !isPreview ? "/" : "/capsa/",
   plugins: [react()],
   server: {
     host: exposed ? true : "127.0.0.1",
@@ -17,4 +18,4 @@ export default defineConfig({
       "/health": "http://127.0.0.1:8787",
     },
   },
-});
+}));

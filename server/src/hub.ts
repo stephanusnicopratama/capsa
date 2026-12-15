@@ -1,4 +1,4 @@
-import { createServer, type ServerResponse } from "node:http";
+import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
 import { WebSocketServer, type WebSocket } from "ws";
 import {
   botPlay,
@@ -14,6 +14,7 @@ import {
   type TimerSeconds,
 } from "@capsa/shared";
 import { openDb, type ProfileDb, type StoredProfile } from "./db.js";
+import { originAllowed } from "./origins.js";
 
 const ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 
@@ -46,11 +47,28 @@ export function startServer(opts: {
   const chatTimes = new Map<string, number[]>();
 
   const http = createServer((req, res) => {
-    if (req.method === "GET" && req.url === "/health") return text(res, 200, "ok");
-    if (req.method === "GET" && req.url === "/leaderboard") return json(res, 200, db.leaderboard());
-    text(res, 404, "Not found");
+    const origin = requestOrigin(req);
+    if (origin && !originAllowed(origin)) {
+      text(res, 403, "Forbidden");
+      return;
+    }
+    if (req.method === "OPTIONS") {
+      const headers = responseHeaders(origin, "text/plain; charset=utf-8");
+      headers["access-control-allow-methods"] = "GET, OPTIONS";
+      headers["access-control-allow-headers"] = "Content-Type";
+      res.writeHead(204, headers);
+      res.end();
+      return;
+    }
+    if (req.method === "GET" && req.url === "/health") return text(res, 200, "ok", origin);
+    if (req.method === "GET" && req.url === "/leaderboard") return json(res, 200, db.leaderboard(), origin);
+    text(res, 404, "Not found", origin);
   });
-  const wss = new WebSocketServer({ server: http, path: "/ws" });
+  const wss = new WebSocketServer({
+    server: http,
+    path: "/ws",
+    verifyClient: (info: { origin: string }) => originAllowed(info.origin || undefined),
+  });
 
   wss.on("connection", (socket) => {
     const conn: Conn = { socket, profileId: null, roomCode: null };
@@ -575,12 +593,25 @@ function send(socket: WebSocket, payload: unknown) {
   socket.send(JSON.stringify(payload));
 }
 
-function text(res: ServerResponse, status: number, body: string) {
-  res.writeHead(status, { "content-type": "text/plain; charset=utf-8", "access-control-allow-origin": "*" });
+function requestOrigin(req: IncomingMessage): string | undefined {
+  const origin = req.headers.origin;
+  return typeof origin === "string" && origin ? origin : undefined;
+}
+
+function responseHeaders(origin: string | undefined, contentType: string): Record<string, string> {
+  const headers: Record<string, string> = { "content-type": contentType };
+  if (!origin) return headers;
+  headers["access-control-allow-origin"] = origin;
+  headers.vary = "Origin";
+  return headers;
+}
+
+function text(res: ServerResponse, status: number, body: string, origin?: string) {
+  res.writeHead(status, responseHeaders(origin, "text/plain; charset=utf-8"));
   res.end(body);
 }
 
-function json(res: ServerResponse, status: number, body: unknown) {
-  res.writeHead(status, { "content-type": "application/json", "access-control-allow-origin": "*" });
+function json(res: ServerResponse, status: number, body: unknown, origin?: string) {
+  res.writeHead(status, responseHeaders(origin, "application/json"));
   res.end(JSON.stringify(body));
 }
