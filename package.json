@@ -1,0 +1,13 @@
+{
+  "name": "big25",
+  "private": true,
+  "workspaces": ["shared", "server", "client"],
+  "scripts": {
+    "dev": "concurrently -n server,client \"npm run dev -w @big25/server\" \"npm run dev -w @big25/client\"",
+    "test": "npm run test -w @big25/shared && npm run test -w @big25/server",
+    "start": "npm run start -w @big25/server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}

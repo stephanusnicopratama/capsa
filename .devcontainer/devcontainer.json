@@ -1,0 +1,25 @@
+{
+  "name": "Big 2.5",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:1-24-bookworm",
+  // Keep Linux installs off the macOS node_modules that is already on disk.
+  "mounts": [
+    "source=big25-node-modules,target=${containerWorkspaceFolder}/node_modules,type=volume"
+  ],
+  "forwardPorts": [5173, 8787],
+  "portsAttributes": {
+    "5173": {
+      "label": "Big 2.5",
+      "onAutoForward": "notify"
+    },
+    "8787": {
+      "label": "Big 2.5 server",
+      "onAutoForward": "silent"
+    }
+  },
+  "remoteEnv": {
+    "HOST": "0.0.0.0",
+    "CHOKIDAR_USEPOLLING": "true"
+  },
+  "postCreateCommand": "npm install",
+  "postAttachCommand": "echo 'Table is ready. In this terminal run: npm run dev'"
+}
