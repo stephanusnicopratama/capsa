@@ -1,4 +1,4 @@
-# ADR-001: Big 2.5 multiplayer table
+# ADR-001: Capsa multiplayer table
 
 ## Status
 
@@ -6,7 +6,7 @@ Accepted
 
 ## Context
 
-Big Two (Cho Dai Di) is a four-player shedding game. The discontinued Viwawa portal shipped a mode called Big 2.5: the same table, plus three paid special moves (Shift, Swap, and a hand review). Public write-ups agree on the skeleton and disagree on the edges. Pendulab never published the gold prices, the exact deuce penalty, or the skill procedures.
+Big Two (Cho Dai Di) is a four-player shedding game. The discontinued Viwawa portal shipped a mode called Capsa: the same table, plus three paid special moves (Shift, Swap, and a hand review). Public write-ups agree on the skeleton and disagree on the edges. Pendulab never published the gold prices, the exact deuce penalty, or the skill procedures.
 
 This project is a new browser game that plays by those public rules. It is not the Viwawa service. The client does not use that name, its logo, or its avatar art. There is no real-money shop.
 
@@ -24,7 +24,7 @@ Where those sources disagree, the Decision section is the rule.
 
 ### Stack
 
-- npm workspaces under `big25/`: `shared`, `server`, `client`.
+- npm workspaces under `capsa/`: `shared`, `server`, `client`.
 - `shared` is pure TypeScript: cards, combination identity, comparison, scoring, skills, and the room reducer. No sockets and no clock reads.
 - `server` is one Node process. `ws` for sockets. `node:sqlite` for profiles and the win board. Rooms live in memory.
 - `client` is Vite + React. It speaks only to this server.
@@ -59,7 +59,7 @@ Hidden hand cards leave the server only in that Peek frame. Cards already in the
 ### Rooms
 
 - Code: 6 characters from `ABCDEFGHJKLMNPQRSTUVWXYZ23456789`. The server draws again on collision.
-- `create` rejects a mode other than `classic` or `big25`, and a timer other than 10, 20, or 30 seconds.
+- `create` rejects a mode other than `classic` or `capsa`, and a timer other than 10, 20, or 30 seconds.
 - Exactly four seats. The creator is the host (seat 0). If the host leaves before a hand, the lowest occupied seat becomes host. The host has no extra move.
 - Both modes use the ladder below. Classic rejects every skill.
 - `turnEndsAt` is `now + timerSeconds * 1000` whenever the turn seat changes. It is the only clock that matters.
@@ -131,7 +131,7 @@ Normative comparisons:
 
 ### Skills
 
-Legal only in `big25`, only during `playing`, only on your turn, only after the opening play, only once each per hand, and only if that seat's gold covers the price. A skill does not end the turn and does not refresh the clock. A player who can pay may use all three on the same turn.
+Legal only in `capsa`, only during `playing`, only on your turn, only after the opening play, only once each per hand, and only if that seat's gold covers the price. A skill does not end the turn and does not refresh the clock. A player who can pay may use all three on the same turn.
 
 These attempts fail closed (gold, hands, and skill flags unchanged): wrong mode, phase is not `playing`, before the opening play, out of turn, that skill already used, cannot pay, target is yourself, target seat empty, target hand empty, offered card not in your hand, Shift target not currently in another hand.
 

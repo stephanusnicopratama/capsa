@@ -21,7 +21,7 @@ export function Lobby({
 }: {
   nickname: string;
   code: string;
-  mode: "classic" | "big25";
+  mode: "classic" | "capsa";
   timer: 10 | 20 | 30;
   board: BoardRow[];
   purse: { gold: number; level: number } | null;
@@ -30,7 +30,7 @@ export function Lobby({
   connected: boolean;
   onNickname: (value: string) => void;
   onCode: (value: string) => void;
-  onMode: (value: "classic" | "big25") => void;
+  onMode: (value: "classic" | "capsa") => void;
   onTimer: (value: 10 | 20 | 30) => void;
   onCreate: () => void;
   onJoin: () => void;
@@ -41,7 +41,7 @@ export function Lobby({
       <section className="felt-panel" aria-label="How the table works">
         <div className="medallion">
           <p className="eyebrow">Four seats</p>
-          <h1>Big 2.5</h1>
+          <h1>Capsa</h1>
           <p className="lede">First empty hand takes the round. 3♦ leads. A leftover 2♠ costs the most.</p>
         </div>
         <ol className="ladder">
@@ -75,9 +75,9 @@ export function Lobby({
           <fieldset>
             <legend>Rules</legend>
             <label className="choice">
-              <input type="radio" name="mode" checked={mode === "big25"} onChange={() => onMode("big25")} />
+              <input type="radio" name="mode" checked={mode === "capsa"} onChange={() => onMode("capsa")} />
               <span>
-                <strong>Big 2.5</strong>
+                <strong>Capsa</strong>
                 Peek 15, Swap 25, Shift 40.
               </span>
             </label>

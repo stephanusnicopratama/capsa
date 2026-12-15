@@ -1,6 +1,6 @@
 import { afterAll, describe, expect, it } from "vitest";
 import WebSocket from "ws";
-import { card, standardDeck, type Card } from "@big25/shared";
+import { card, standardDeck, type Card } from "@capsa/shared";
 import { startServer } from "../src/hub.js";
 
 const IDS = [
@@ -100,7 +100,7 @@ describe("four sockets", () => {
       type: "create",
       profileId: IDS[0],
       nickname: NAMES[0],
-      mode: "big25",
+      mode: "capsa",
       timerSeconds: 30,
     });
     const opened = await players[0].waitFor((message) => message.type === "state");

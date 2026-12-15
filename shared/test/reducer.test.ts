@@ -22,7 +22,7 @@ function deckWith(first: Card[]): Card[] {
   return [...first, ...standardDeck().filter((item) => !used.has(item.id))];
 }
 
-function sit(gold = [100, 100, 100, 100], xp = [0, 0, 0, 0], mode: "classic" | "big25" = "big25") {
+function sit(gold = [100, 100, 100, 100], xp = [0, 0, 0, 0], mode: "classic" | "capsa" = "capsa") {
   let state = createRoom({ code: "TABLE1", mode, timerSeconds: 20 });
   for (let i = 0; i < 4; i += 1) {
     const joined = reduce(state, {
@@ -212,7 +212,7 @@ describe("table", () => {
     expect(ended.state.scores?.find((line) => line.seat === 0)?.winner).toBe(true);
   });
 
-  it("charges skills once, after the opening, and only in big 2.5", () => {
+  it("charges skills once, after the opening, and only in capsa", () => {
     const early = deal(sit());
     expect(reduce(early, { type: "peek", profileId: "p0", targetSeat: 1, now: 2_000 }).error).toBe(
       "Wait for the first play",

@@ -1,18 +1,18 @@
 {
-  "name": "Big 2.5",
+  "name": "Capsa",
   "image": "mcr.microsoft.com/devcontainers/javascript-node:1-24-bookworm",
   // Keep Linux installs off the macOS node_modules that is already on disk.
   "mounts": [
-    "source=big25-node-modules,target=${containerWorkspaceFolder}/node_modules,type=volume"
+    "source=capsa-node-modules,target=${containerWorkspaceFolder}/node_modules,type=volume"
   ],
   "forwardPorts": [5173, 8787],
   "portsAttributes": {
     "5173": {
-      "label": "Big 2.5",
+      "label": "Capsa",
       "onAutoForward": "notify"
     },
     "8787": {
-      "label": "Big 2.5 server",
+      "label": "Capsa server",
       "onAutoForward": "silent"
     }
   },

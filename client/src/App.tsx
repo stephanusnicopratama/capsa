@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { validNickname, validProfileId, type Card, type SeatView } from "@big25/shared";
+import { validNickname, validProfileId, type Card, type SeatView } from "@capsa/shared";
 import { Lobby } from "./lobby";
 import { Table } from "./table";
 import type { BoardRow, HelloProfile } from "./types";
@@ -9,21 +9,28 @@ interface ChatLine {
   text: string;
 }
 
+function readStored(name: string): string | null {
+  const current = localStorage.getItem(`capsa.${name}`);
+  if (current !== null) return current;
+  const previous = localStorage.getItem(`big25.${name}`);
+  if (previous !== null) localStorage.setItem(`capsa.${name}`, previous);
+  return previous;
+}
+
 function profileId(): string {
-  const key = "big25.profileId";
-  const existing = localStorage.getItem(key);
+  const existing = readStored("profileId");
   if (existing && validProfileId(existing)) return existing;
   const next = crypto.randomUUID();
-  localStorage.setItem(key, next);
+  localStorage.setItem("capsa.profileId", next);
   return next;
 }
 
 export function App() {
   const id = useState(profileId)[0];
   const socketRef = useRef<WebSocket | null>(null);
-  const [nickname, setNickname] = useState(() => localStorage.getItem("big25.nickname") ?? "");
+  const [nickname, setNickname] = useState(() => readStored("nickname") ?? "");
   const [code, setCode] = useState("");
-  const [mode, setMode] = useState<"classic" | "big25">("big25");
+  const [mode, setMode] = useState<"classic" | "capsa">("capsa");
   const [timer, setTimer] = useState<10 | 20 | 30>(20);
   const [view, setView] = useState<SeatView | null>(null);
   const [profile, setProfile] = useState<HelloProfile | null>(null);
@@ -56,7 +63,7 @@ export function App() {
       socket.onopen = () => {
         if (socketRef.current !== socket) return;
         setConnected(true);
-        const stored = localStorage.getItem("big25.nickname") ?? "";
+        const stored = readStored("nickname") ?? "";
         if (validNickname(stored)) {
           socket?.send(JSON.stringify({ type: "hello", profileId: id, nickname: stored }));
         }
@@ -135,7 +142,7 @@ export function App() {
       setError("Use 2–16 letters or numbers");
       return null;
     }
-    localStorage.setItem("big25.nickname", trimmed);
+    localStorage.setItem("capsa.nickname", trimmed);
     setError(null);
     return trimmed;
   }

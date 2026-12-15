@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
-import type { Card } from "@big25/shared";
-import { cardSpoken, rankLabel, suitGlyph } from "@big25/shared";
+import type { Card } from "@capsa/shared";
+import { cardSpoken, rankLabel, suitGlyph } from "@capsa/shared";
 
 function face(card: Card) {
   const glyph = suitGlyph(card.suit);

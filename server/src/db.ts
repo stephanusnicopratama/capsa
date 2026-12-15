@@ -1,7 +1,7 @@
 import { mkdirSync } from "node:fs";
 import { dirname } from "node:path";
 import { DatabaseSync } from "node:sqlite";
-import { levelOf, type ProfileSnapshot } from "@big25/shared";
+import { levelOf, type ProfileSnapshot } from "@capsa/shared";
 
 export interface StoredProfile {
   id: string;

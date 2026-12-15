@@ -2,7 +2,7 @@ import { type Card, cardName, isStandardDeck, levelOf, validNickname } from "./c
 import { beats, identify, lowestSingle } from "./combo.js";
 import { handPenalty } from "./scoring.js";
 
-export type Mode = "classic" | "big25";
+export type Mode = "classic" | "capsa";
 export type Phase = "lobby" | "playing" | "between";
 export type TimerSeconds = 10 | 20 | 30;
 
@@ -518,7 +518,7 @@ function skillGate(
   skill: keyof SkillFlags,
   cost: number,
 ): { ok: true; seatIndex: number } | { ok: false; error: string } {
-  if (state.mode !== "big25") return { ok: false, error: "Skills are off at this table" };
+  if (state.mode !== "capsa") return { ok: false, error: "Skills are off at this table" };
   if (state.phase !== "playing") return { ok: false, error: "No hand in progress" };
   const seatIndex = seatOf(state, profileId);
   if (seatIndex < 0 || state.turn !== seatIndex) return { ok: false, error: "Not your turn" };

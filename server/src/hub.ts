@@ -12,7 +12,7 @@ import {
   type Action,
   type Card,
   type TimerSeconds,
-} from "@big25/shared";
+} from "@capsa/shared";
 import { openDb, type ProfileDb, type StoredProfile } from "./db.js";
 
 const ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
@@ -113,10 +113,10 @@ export function startServer(opts: {
   function create(conn: Conn, msg: Record<string, unknown>) {
     const profile = loadProfile(conn, msg);
     if (!profile || !release(conn)) return;
-    const mode = msg.mode === "classic" || msg.mode === "big25" ? msg.mode : null;
+    const mode = msg.mode === "classic" || msg.mode === "capsa" ? msg.mode : null;
     const timerSeconds = msg.timerSeconds;
     if (!mode || (timerSeconds !== 10 && timerSeconds !== 20 && timerSeconds !== 30)) {
-      send(conn.socket, { type: "error", message: "Pick classic or big 2.5, and a 10, 20, or 30 second clock" });
+      send(conn.socket, { type: "error", message: "Pick classic or capsa, and a 10, 20, or 30 second clock" });
       return;
     }
     const code = mintCode();

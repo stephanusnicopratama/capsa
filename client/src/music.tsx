@@ -1,6 +1,7 @@
 import { useEffect, useSyncExternalStore } from "react";
 
-const KEY = "big25.music";
+const KEY = "capsa.music";
+const PREVIOUS_KEY = "big25.music";
 const BPM = 88;
 const BEAT = 60 / BPM;
 const BARS = 8;
@@ -38,6 +39,10 @@ const listeners = new Set<() => void>();
 
 function readEnabled() {
   try {
+    if (localStorage.getItem(KEY) === null) {
+      const previous = localStorage.getItem(PREVIOUS_KEY);
+      if (previous !== null) localStorage.setItem(KEY, previous);
+    }
     return localStorage.getItem(KEY) !== "off";
   } catch {
     return true;

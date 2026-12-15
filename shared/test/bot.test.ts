@@ -33,7 +33,7 @@ describe("bot play", () => {
   it("plays a full hand down to one winner", () => {
     const ids = ["human", "bot:AAAAAA:1", "bot:AAAAAA:2", "bot:AAAAAA:3"];
     const names = ["Nico", "Bot 1", "Bot 2", "Bot 3"];
-    let state = createRoom({ code: "AAAAAA", mode: "big25", timerSeconds: 10 });
+    let state = createRoom({ code: "AAAAAA", mode: "capsa", timerSeconds: 10 });
     ids.forEach((profileId, index) => {
       const joined = reduce(state, {
         type: "join",

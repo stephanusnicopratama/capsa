@@ -1,5 +1,5 @@
 {
-  "name": "@big25/server",
+  "name": "@capsa/server",
   "private": true,
   "type": "module",
   "scripts": {
@@ -8,7 +8,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@big25/shared": "*",
+    "@capsa/shared": "*",
     "ws": "^8.18.3"
   },
   "devDependencies": {

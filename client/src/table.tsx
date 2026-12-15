@@ -8,7 +8,7 @@ import {
   type Card,
   type SeatView,
   type Suit,
-} from "@big25/shared";
+} from "@capsa/shared";
 import { CardFace } from "./cards";
 import { MusicButton } from "./music";
 
@@ -171,7 +171,7 @@ export function Table({
         >
           {copied ? "Copied" : "Copy"}
         </button>
-        <p>{view.mode === "classic" ? "Classic" : "Big 2.5"} · {view.timerSeconds}s</p>
+        <p>{view.mode === "classic" ? "Classic" : "Capsa"} · {view.timerSeconds}s</p>
         <span className="spacer" />
         <MusicButton />
         {view.phase !== "playing" && view.seats.some((seat) => seat === null) && (
@@ -280,7 +280,7 @@ export function Table({
                 );
               })}
             </div>
-            {view.phase === "playing" && view.mode === "big25" && (
+            {view.phase === "playing" && view.mode === "capsa" && (
               <div className="skills">
                 {(["peek", "swap", "shift"] as const).map((skill) => {
                   const used = view.yourSkills[skill];
