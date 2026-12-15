@@ -23,6 +23,20 @@ export function healthUrl(): string {
   return httpPath("/health");
 }
 
+export function hasServerOrigin(): boolean {
+  const raw = import.meta.env.VITE_SERVER_ORIGIN;
+  return typeof raw === "string" && raw.trim() !== "";
+}
+
+function localHost(hostname: string): boolean {
+  const host = hostname.replace(/^\[|\]$/g, "");
+  return host === "localhost" || host === "127.0.0.1" || host === "::1";
+}
+
+export function pageHasServer(): boolean {
+  return hasServerOrigin() || localHost(location.hostname);
+}
+
 export function socketUrl(): string {
   const origin = configuredOrigin();
   if (!origin) {

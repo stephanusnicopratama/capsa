@@ -160,7 +160,7 @@ export function Lobby({
             {error}
           </p>
         )}
-        {!connected && <p className="away">Reconnecting…</p>}
+        {!connected && !error && <p className="away">Reconnecting…</p>}
       </section>
     </main>
   );

@@ -24,7 +24,7 @@ npm run dev
 
 ## Play together
 
-GitHub Pages serves the client at <https://stephanusnicopratama.github.io/capsa/>. Pages cannot run the game server. Until `VITE_SERVER_ORIGIN` is a public origin both browsers can reach, that site loads the UI and two friends cannot sit at the same table. `http://127.0.0.1:8787` is not that origin.
+GitHub Pages serves the client at <https://stephanusnicopratama.github.io/capsa/>. Pages cannot run the game server. Until `VITE_SERVER_ORIGIN` is a public origin both browsers can reach, that site loads the UI and says no game server is connected. `http://127.0.0.1:8787` is not that origin.
 
 Run the server on a host both players can reach:
 

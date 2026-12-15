@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { validNickname, validProfileId, type Card, type SeatView } from "@capsa/shared";
 import { Lobby } from "./lobby";
-import { healthUrl, leaderboardUrl, socketUrl } from "./origin";
+import { healthUrl, leaderboardUrl, pageHasServer, socketUrl } from "./origin";
+
+const NO_SERVER = "No game server on this site yet.";
 import { Table } from "./table";
 import type { BoardRow, HelloProfile } from "./types";
 
@@ -39,12 +41,18 @@ export function App() {
   const [heldCode, setHeldCode] = useState<string | null>(null);
   const [peek, setPeek] = useState<{ targetSeat: number; hand: Card[] } | null>(null);
   const [chat, setChat] = useState<ChatLine[]>([]);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(() =>
+    pageHasServer() ? null : NO_SERVER,
+  );
   const [connected, setConnected] = useState(false);
   const roomRef = useRef<string | null>(null);
 
   function send(data: unknown) {
     const socket = socketRef.current;
+    if (!pageHasServer()) {
+      setError(NO_SERVER);
+      return;
+    }
     if (!socket || socket.readyState !== WebSocket.OPEN) {
       setError("Reconnecting…");
       return;
@@ -53,6 +61,7 @@ export function App() {
   }
 
   useEffect(() => {
+    if (!pageHasServer()) return;
     let socket: WebSocket | null = null;
     let stopped = false;
     let retry = 0;
@@ -138,6 +147,7 @@ export function App() {
   }, [view?.phase]);
 
   useEffect(() => {
+    if (!pageHasServer()) return;
     let boardUrl: string;
     let statusUrl: string;
     try {
